@@ -1,0 +1,45 @@
+{
+  "evaluation_date": "2026-06-13",
+  "runtime": "CPython 3.12.6",
+  "artifact_schema_version": "1.0",
+  "artifact_version": "341f95c24fd4af22",
+  "artifact_sha256": "341f95c24fd4af224e193983024234ae077588bc5539eb488532a46a7c5166a3",
+  "artifact_size_bytes": 931267,
+  "build_duration_seconds": 18.23225630000161,
+  "source_revision": "5738e9eda2fad49ad51c6e0ed26e761d9b947133",
+  "source_sha256": "4b0c91c37585310d509873dc399fdf739c7d222fcf7a693e4461b23d25a9d43d",
+  "raw_rows": 51717,
+  "rejected_rows": 45,
+  "staged_rows": 51672,
+  "duplicate_groups": 10282,
+  "served_restaurants": 12460,
+  "unique_ids": 12460,
+  "maximum_duplicate_group_size": 34,
+  "rejection_reasons": {
+    "missing_cuisines": 24,
+    "missing_location": 21
+  },
+  "conflict_counts": {
+    "address": 22,
+    "book_table": 24,
+    "cost_for_two_inr": 337,
+    "cuisines": 520,
+    "listing_area": 8535,
+    "name": 29,
+    "online_order": 387,
+    "popular_dishes": 878,
+    "rating": 1405,
+    "restaurant_types": 124,
+    "votes": 3912
+  },
+  "artifact_missing_counts": {
+    "rating": 2989,
+    "cost_for_two_inr": 46
+  },
+  "invalid_artifact_values": 0,
+  "id_stability_rate": 1.0,
+  "repeated_build_sha_match": true,
+  "logical_content_diff_rows": 0,
+  "partial_artifact_activations": 0,
+  "quality_passed": true
+}

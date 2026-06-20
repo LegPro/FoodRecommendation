@@ -1,0 +1,53 @@
+{
+  "phase": 8,
+  "evaluation_date": "2026-06-20",
+  "decision": "LOCAL_RELEASE_CANDIDATE",
+  "artifact": {
+    "artifact_version": "341f95c24fd4af22",
+    "artifact_schema_version": "1.0",
+    "artifact_sha256": "341f95c24fd4af224e193983024234ae077588bc5539eb488532a46a7c5166a3"
+  },
+  "application": {
+    "version": "0.1.0",
+    "dockerfile": "Dockerfile",
+    "frontend": "frontend/",
+    "evaluation_suite": "eval/cases.phase8.v1.jsonl"
+  },
+  "automated_gates": {
+    "ruff_check": "PASS",
+    "ruff_format_check": "PASS",
+    "mypy_src_tests": "PASS",
+    "pytest": {
+      "status": "PASS",
+      "tests": 107,
+      "coverage_percent": 90.85
+    },
+    "release_evaluation": {
+      "status": "PASS",
+      "cases": 8,
+      "passed": 8,
+      "failed": 0
+    }
+  },
+  "release_quality_gates": {
+    "exact_hard_constraint_compliance_percent": 100.0,
+    "candidate_set_violation_rate": 0.0,
+    "unsupported_factual_claim_rate": 0.0,
+    "relaxation_disclosure_accuracy_percent": 100.0,
+    "deterministic_repeatability_percent": 100.0,
+    "no_match_policy_accuracy_percent": 100.0,
+    "critical_automated_test_pass_rate_percent": 100.0
+  },
+  "not_completed_in_local_workspace": [
+    "staging deployment",
+    "container image build and digest capture",
+    "dependency or container vulnerability scan",
+    "browser accessibility automation",
+    "rollback drill against a prior image/artifact pair",
+    "external alert configuration"
+  ],
+  "accepted_local_notes": [
+    "uvicorn was added to pyproject.toml and requirements.lock, but the current .venv could not be updated because package installation approval was blocked by the environment usage limit.",
+    "generated raw and processed artifacts remain ignored and must be mounted into the container for release."
+  ]
+}

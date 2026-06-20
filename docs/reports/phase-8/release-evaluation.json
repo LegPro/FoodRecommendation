@@ -1,0 +1,113 @@
+{
+  "suite_version": "phase8.v1",
+  "generated_at_utc": "2026-06-20T16:20:52.766618+00:00",
+  "artifact_version": "341f95c24fd4af22",
+  "artifact_schema_version": "1.0",
+  "scoring_version": "1.0",
+  "prompt_version": null,
+  "results": [
+    {
+      "case_id": "P8-EXACT-ITALIAN",
+      "passed": true,
+      "http_status": 200,
+      "response_mode": "exact",
+      "latency_ms": 148.124,
+      "errors": [],
+      "recommendation_ids": [
+        "rst_ad4f118c1a71d954fd9d26d7",
+        "rst_3c0e4551305ae54a0e8cfff7",
+        "rst_2c6fdfb6afcaf97b9c3a304b"
+      ]
+    },
+    {
+      "case_id": "P8-LOW-RESULT",
+      "passed": true,
+      "http_status": 200,
+      "response_mode": "exact",
+      "latency_ms": 10.882,
+      "errors": [],
+      "recommendation_ids": [
+        "rst_f3caa36ebc1d467d2db59bda"
+      ]
+    },
+    {
+      "case_id": "P8-SUGGESTIONS",
+      "passed": true,
+      "http_status": 200,
+      "response_mode": "suggestions",
+      "latency_ms": 13.099,
+      "errors": [],
+      "recommendation_ids": []
+    },
+    {
+      "case_id": "P8-RELAXED-BUDGET",
+      "passed": true,
+      "http_status": 200,
+      "response_mode": "relaxed",
+      "latency_ms": 15.068,
+      "errors": [],
+      "recommendation_ids": [
+        "rst_1bd76edb07c527e3e3f6dbfb"
+      ]
+    },
+    {
+      "case_id": "P8-RATING-BOUNDARY",
+      "passed": true,
+      "http_status": 200,
+      "response_mode": "relaxed",
+      "latency_ms": 15.425,
+      "errors": [],
+      "recommendation_ids": [
+        "rst_ad4f118c1a71d954fd9d26d7",
+        "rst_3c0e4551305ae54a0e8cfff7"
+      ]
+    },
+    {
+      "case_id": "P8-UNKNOWN-LOCATION",
+      "passed": true,
+      "http_status": 400,
+      "response_mode": null,
+      "latency_ms": 6.342,
+      "errors": [],
+      "recommendation_ids": []
+    },
+    {
+      "case_id": "P8-UNKNOWN-CUISINE",
+      "passed": true,
+      "http_status": 400,
+      "response_mode": null,
+      "latency_ms": 4.309,
+      "errors": [],
+      "recommendation_ids": []
+    },
+    {
+      "case_id": "P8-LLM-DISABLED-ADVERSARIAL",
+      "passed": true,
+      "http_status": 200,
+      "response_mode": "exact",
+      "latency_ms": 9.383,
+      "errors": [],
+      "recommendation_ids": [
+        "rst_ad4f118c1a71d954fd9d26d7",
+        "rst_3c0e4551305ae54a0e8cfff7",
+        "rst_2c6fdfb6afcaf97b9c3a304b"
+      ]
+    }
+  ],
+  "summary": {
+    "suite_version": "phase8.v1",
+    "case_count": 8,
+    "passed": 8,
+    "failed": 0,
+    "pass_rate": 100.0,
+    "exact_constraint_compliance_percent": 100.0,
+    "candidate_set_violation_rate": 0.0,
+    "unsupported_factual_claim_rate": 0.0,
+    "relaxation_disclosure_accuracy_percent": 100.0,
+    "deterministic_repeatability_percent": 100.0,
+    "no_match_policy_accuracy_percent": 100.0,
+    "latency_p50_ms": 11.991,
+    "latency_p95_ms": 148.124,
+    "latency_p99_ms": 148.124
+  }
+}

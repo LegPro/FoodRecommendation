@@ -1,0 +1,5 @@
+url,address,name,online_order,book_table,rate,votes,phone,location,rest_type,dish_liked,cuisines,approx_cost(for two people),reviews_list,menu_item,listed_in(type),listed_in(city)
+https://example.test/a?context=1,"1 Main Road",Alpha,Yes,No,4.1/5,100,1111111111,Indiranagar,"Cafe, Casual Dining","Pasta, Cake","Italian, Cafe","1,200","[(reviewer private text)]","[Pasta]",Cafes,Indiranagar
+https://example.test/a?context=2,"1 Main Road",Alpha,Yes,No,4.1 /5,100,1111111111,Indiranagar,"Cafe, Casual Dining","Pasta, Cake","Italian, Cafe","1,200","[(different private text)]","[Pasta]",Dine-out,Indiranagar
+https://example.test/b,"2 Main Road",Beta,No,Yes,NEW,0,2222222222,Indiranagar,Quick Bites,,South Indian,300,,[],Delivery,Indiranagar
+https://example.test/c,"3 Main Road",Alpha,Maybe,,broken,not-votes,3333333333,Domlur,Cafe,,Italian,800-1000,"secret review text",[],Cafes,Domlur

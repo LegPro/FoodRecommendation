@@ -1,0 +1,144 @@
+{
+  "phase": 5,
+  "evaluation_date": "2026-06-20",
+  "artifact": {
+    "artifact_version": "341f95c24fd4af22",
+    "artifact_sha256": "341f95c24fd4af224e193983024234ae077588bc5539eb488532a46a7c5166a3",
+    "artifact_schema_version": "1.0",
+    "served_restaurants": 12460
+  },
+  "configuration": {
+    "fallback_policy": "config/fallback-policy.v1.json",
+    "fallback_policy_version": "1.0",
+    "scoring_version": "1.0",
+    "llm_available": false
+  },
+  "automated_gates": {
+    "ruff_check": "PASS",
+    "ruff_format_check": "PASS",
+    "mypy_src_tests": "PASS",
+    "pytest": {
+      "status": "PASS",
+      "tests": 86,
+      "coverage_percent": 91.38
+    },
+    "venv_check_pytest": {
+      "status": "PASS",
+      "tests": 86,
+      "coverage_percent": 91.38
+    }
+  },
+  "contract_and_unit_coverage": [
+    "no permission returns suggestions-only response mode",
+    "fallback planner order is deterministic and bounded by policy",
+    "original request remains immutable during planning",
+    "authorized relaxations return original and effective request summaries",
+    "applied relaxations are fully disclosed in response records",
+    "relaxed recommendations satisfy the effective request",
+    "low-result exact searches do not relax just to fill result_count",
+    "unknown vocabulary suggestions do not become silent substitutions",
+    "location is never changed by automatic fallback planning",
+    "unsupported cuisine broadening is not invented without policy mapping"
+  ],
+  "active_artifact_smoke_cases": {
+    "exact": {
+      "request": {
+        "location": "Indiranagar",
+        "cuisines": ["Italian"],
+        "max_cost_for_two_inr": 1200,
+        "result_count": 3,
+        "allow_relaxation": false
+      },
+      "http_status": 200,
+      "response_mode": "exact",
+      "recommendation_count": 3,
+      "exact_candidate_count": 26,
+      "relaxed_candidate_count": 0,
+      "applied_relaxation_reason_codes": []
+    },
+    "suggestions_only": {
+      "request": {
+        "location": "Indiranagar",
+        "cuisines": ["Italian"],
+        "max_cost_for_two_inr": 10,
+        "result_count": 3,
+        "allow_relaxation": false
+      },
+      "http_status": 200,
+      "response_mode": "suggestions",
+      "recommendation_count": 0,
+      "exact_candidate_count": 0,
+      "relaxed_candidate_count": 0,
+      "applied_relaxation_reason_codes": [],
+      "unapplied_suggestion_reason_codes": [
+        "INCREASE_BUDGET",
+        "INCREASE_BUDGET",
+        "INCREASE_BUDGET",
+        "INCREASE_BUDGET",
+        "INCREASE_BUDGET",
+        "INCREASE_BUDGET",
+        "INCREASE_BUDGET",
+        "INCREASE_BUDGET",
+        "INCREASE_BUDGET",
+        "INCREASE_BUDGET"
+      ]
+    },
+    "authorized_relaxation": {
+      "request": {
+        "location": "Indiranagar",
+        "cuisines": ["Italian"],
+        "max_cost_for_two_inr": 10,
+        "result_count": 3,
+        "allow_relaxation": true
+      },
+      "http_status": 200,
+      "response_mode": "relaxed",
+      "recommendation_count": 1,
+      "exact_candidate_count": 0,
+      "relaxed_candidate_count": 1,
+      "applied_relaxation_reason_codes": ["INCREASE_BUDGET"],
+      "original_request": {
+        "location": "indiranagar",
+        "cuisines": ["italian"],
+        "max_cost_for_two_inr": 10,
+        "min_rating": null,
+        "online_order": null,
+        "book_table": null,
+        "restaurant_types": []
+      },
+      "effective_request": {
+        "location": "indiranagar",
+        "cuisines": ["italian"],
+        "max_cost_for_two_inr": 260,
+        "min_rating": null,
+        "online_order": null,
+        "book_table": null,
+        "restaurant_types": []
+      }
+    },
+    "low_result_no_fill": {
+      "request": {
+        "location": "Indiranagar",
+        "cuisines": ["African"],
+        "max_cost_for_two_inr": 2500,
+        "result_count": 20,
+        "allow_relaxation": true
+      },
+      "http_status": 200,
+      "response_mode": "exact",
+      "recommendation_count": 1,
+      "exact_candidate_count": 1,
+      "relaxed_candidate_count": 0,
+      "applied_relaxation_reason_codes": []
+    }
+  },
+  "zero_tolerance_metrics": {
+    "silent_constraint_changes": 0,
+    "undisclosed_applied_relaxations": 0,
+    "original_request_mutations": 0,
+    "relaxed_candidates_violating_effective_constraints": 0,
+    "mode_mislabelling": 0,
+    "automatic_location_substitution": 0
+  },
+  "decision": "PASS"
+}

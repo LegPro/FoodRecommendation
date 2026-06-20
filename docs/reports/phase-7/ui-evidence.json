@@ -1,0 +1,50 @@
+{
+  "phase": 7,
+  "evaluation_date": "2026-06-20",
+  "scope": "basic static manual-test frontend",
+  "frontend": {
+    "path": "frontend/",
+    "entrypoint": "frontend/index.html",
+    "build_step_required": false,
+    "api_base_default": "http://127.0.0.1:8000",
+    "served_with": "python -m http.server 3000 -d frontend"
+  },
+  "implemented_journeys": [
+    "catalog load and health display",
+    "structured exact recommendation search",
+    "low-result search display",
+    "no-match suggestions without relaxation",
+    "authorized relaxation search",
+    "apply proposed relaxation back into the form",
+    "unknown vocabulary suggestions from API errors",
+    "API validation and unavailable-service error rendering",
+    "loading state and stale request cancellation",
+    "deterministic fallback metadata display"
+  ],
+  "accessibility_baseline": [
+    "labels are associated with core form controls",
+    "status updates use aria-live or role=status",
+    "form errors use role=alert",
+    "skip link is present",
+    "visible focus styles are defined",
+    "responsive layout supports narrow screens"
+  ],
+  "privacy_and_safety": [
+    "no analytics or telemetry library",
+    "no raw free-text telemetry",
+    "API text is rendered with textContent rather than innerHTML",
+    "recommendation cards show unknown rating and cost explicitly"
+  ],
+  "automated_gates": {
+    "ruff_check": "PASS",
+    "ruff_format_check": "PASS",
+    "mypy_src_tests": "PASS",
+    "pytest": {
+      "status": "PASS",
+      "tests": 97,
+      "coverage_percent": 90.72
+    }
+  },
+  "decision": "MANUAL_TEST_READY",
+  "promotion_note": "This is a basic manual-test UI. Full Phase 7 PASS still requires browser, accessibility, responsive, and usability evaluation."
+}

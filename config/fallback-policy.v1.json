@@ -1,0 +1,8 @@
+{
+  "version": "1.0",
+  "min_rating_floor": 3.0,
+  "rating_step": 0.5,
+  "budget_increment_inr": 250,
+  "max_budget_for_two_inr": 2500,
+  "cuisine_broadenings": {}
+}

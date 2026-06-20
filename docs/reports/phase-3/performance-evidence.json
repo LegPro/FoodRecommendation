@@ -1,0 +1,89 @@
+{
+  "evaluation_date": "2026-06-20",
+  "runtime": "CPython 3.12.6",
+  "artifact_version": "341f95c24fd4af22",
+  "artifact_schema_version": "1.0",
+  "scoring_version": "1.0",
+  "alias_version": "1.0",
+  "served_restaurants": 12460,
+  "artifact_size_bytes": 931267,
+  "artifact_estimated_memory_bytes": 4793451,
+  "process_working_set_bytes_after_load": 155181056,
+  "catalog_load_duration_ms": 1072.219,
+  "metadata_query_p50_ms": 0.042,
+  "metadata_query_p95_ms": 0.103,
+  "recommendation_p50_ms": 4.431,
+  "recommendation_p95_ms": 11.812,
+  "candidate_bound": 20,
+  "requests": [
+    {
+      "request": "Indiranagar Italian under INR 1200, rating at least 4.0",
+      "status": "ok",
+      "exact_candidate_count": 13,
+      "bounded_candidate_count": 13,
+      "returned": 5,
+      "filter_counts": {
+        "all": 12460,
+        "location": 529,
+        "cuisine": 42,
+        "budget": 26,
+        "rating": 13,
+        "online_order": 13,
+        "book_table": 13,
+        "restaurant_type": 13
+      }
+    },
+    {
+      "request": "BTM North Indian under INR 800",
+      "status": "ok",
+      "exact_candidate_count": 326,
+      "bounded_candidate_count": 20,
+      "returned": 5,
+      "filter_counts": {
+        "all": 12460,
+        "location": 725,
+        "cuisine": 339,
+        "budget": 326,
+        "rating": 326,
+        "online_order": 326,
+        "book_table": 326,
+        "restaurant_type": 326
+      }
+    },
+    {
+      "request": "Koramangala 5th Block Cafe under INR 700 with online order",
+      "status": "ok",
+      "exact_candidate_count": 14,
+      "bounded_candidate_count": 14,
+      "returned": 5,
+      "filter_counts": {
+        "all": 12460,
+        "location": 266,
+        "cuisine": 32,
+        "budget": 17,
+        "rating": 17,
+        "online_order": 14,
+        "book_table": 14,
+        "restaurant_type": 14
+      }
+    },
+    {
+      "request": "JP Nagar South Indian under INR 500",
+      "status": "ok",
+      "exact_candidate_count": 91,
+      "bounded_candidate_count": 20,
+      "returned": 5,
+      "filter_counts": {
+        "all": 12460,
+        "location": 523,
+        "cuisine": 110,
+        "budget": 91,
+        "rating": 91,
+        "online_order": 91,
+        "book_table": 91,
+        "restaurant_type": 91
+      }
+    }
+  ],
+  "serving_store_decision": "Keep the in-memory Parquet-backed catalog for Phase 4 because metadata p95 is under 1 ms, recommendation p95 is under 12 ms, and measured working set is about 155 MB on the development machine."
+}

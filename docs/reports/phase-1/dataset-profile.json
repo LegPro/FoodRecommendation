@@ -1,0 +1,367 @@
+{
+  "profile": {
+    "column_names": [
+      "url",
+      "address",
+      "name",
+      "online_order",
+      "book_table",
+      "rate",
+      "votes",
+      "phone",
+      "location",
+      "rest_type",
+      "dish_liked",
+      "cuisines",
+      "approx_cost(for two people)",
+      "reviews_list",
+      "menu_item",
+      "listed_in(type)",
+      "listed_in(city)"
+    ],
+    "column_profiles": [
+      {
+        "missing_count": 0,
+        "missing_ratio": 0.0,
+        "name": "url",
+        "observed_dtype": "String",
+        "unique_count": 51717
+      },
+      {
+        "missing_count": 0,
+        "missing_ratio": 0.0,
+        "name": "address",
+        "observed_dtype": "String",
+        "unique_count": 11495
+      },
+      {
+        "missing_count": 0,
+        "missing_ratio": 0.0,
+        "name": "name",
+        "observed_dtype": "String",
+        "unique_count": 8792
+      },
+      {
+        "missing_count": 0,
+        "missing_ratio": 0.0,
+        "name": "online_order",
+        "observed_dtype": "String",
+        "unique_count": 2
+      },
+      {
+        "missing_count": 0,
+        "missing_ratio": 0.0,
+        "name": "book_table",
+        "observed_dtype": "String",
+        "unique_count": 2
+      },
+      {
+        "missing_count": 7775,
+        "missing_ratio": 0.15033741322969235,
+        "name": "rate",
+        "observed_dtype": "String",
+        "unique_count": 65
+      },
+      {
+        "missing_count": 0,
+        "missing_ratio": 0.0,
+        "name": "votes",
+        "observed_dtype": "String",
+        "unique_count": 2328
+      },
+      {
+        "missing_count": 1208,
+        "missing_ratio": 0.023357890055494324,
+        "name": "phone",
+        "observed_dtype": "String",
+        "unique_count": 14927
+      },
+      {
+        "missing_count": 21,
+        "missing_ratio": 0.00040605603573293117,
+        "name": "location",
+        "observed_dtype": "String",
+        "unique_count": 94
+      },
+      {
+        "missing_count": 227,
+        "missing_ratio": 0.00438927238625597,
+        "name": "rest_type",
+        "observed_dtype": "String",
+        "unique_count": 94
+      },
+      {
+        "missing_count": 28078,
+        "missing_ratio": 0.5429162557766305,
+        "name": "dish_liked",
+        "observed_dtype": "String",
+        "unique_count": 5272
+      },
+      {
+        "missing_count": 45,
+        "missing_ratio": 0.0008701200765705668,
+        "name": "cuisines",
+        "observed_dtype": "String",
+        "unique_count": 2724
+      },
+      {
+        "missing_count": 346,
+        "missing_ratio": 0.00669025658874258,
+        "name": "approx_cost(for two people)",
+        "observed_dtype": "String",
+        "unique_count": 71
+      },
+      {
+        "missing_count": 0,
+        "missing_ratio": 0.0,
+        "name": "reviews_list",
+        "observed_dtype": "String",
+        "unique_count": 22513
+      },
+      {
+        "missing_count": 0,
+        "missing_ratio": 0.0,
+        "name": "menu_item",
+        "observed_dtype": "String",
+        "unique_count": 9098
+      },
+      {
+        "missing_count": 0,
+        "missing_ratio": 0.0,
+        "name": "listed_in(type)",
+        "observed_dtype": "String",
+        "unique_count": 7
+      },
+      {
+        "missing_count": 0,
+        "missing_ratio": 0.0,
+        "name": "listed_in(city)",
+        "observed_dtype": "String",
+        "unique_count": 30
+      }
+    ],
+    "columns": 17,
+    "dataset_id": "ManikaSaini/zomato-restaurant-recommendation",
+    "duplicate_profile": {
+      "canonical_url_duplicate_groups": 10293,
+      "canonical_url_rows_in_groups": 49557,
+      "exact_duplicate_rows": 0,
+      "name_address_duplicate_groups": 10308,
+      "name_address_rows_in_groups": 49533,
+      "name_location_duplicate_groups": 10243,
+      "name_location_rows_in_groups": 49828,
+      "names_spanning_multiple_locations": 1225
+    },
+    "missing_expected_columns": [],
+    "parsed_fields": {
+      "book_table": {
+        "invalid_count": 0,
+        "invalid_examples": [],
+        "invalid_ratio": 0.0,
+        "maximum": 1.0,
+        "median": 0.0,
+        "minimum": 0.0,
+        "missing_count": 0,
+        "p95": 1.0,
+        "valid_count": 51717
+      },
+      "cost": {
+        "invalid_count": 0,
+        "invalid_examples": [],
+        "invalid_ratio": 0.0,
+        "maximum": 6000.0,
+        "median": 400.0,
+        "minimum": 40.0,
+        "missing_count": 346,
+        "p95": 1500.0,
+        "valid_count": 51371
+      },
+      "online_order": {
+        "invalid_count": 0,
+        "invalid_examples": [],
+        "invalid_ratio": 0.0,
+        "maximum": 1.0,
+        "median": 1.0,
+        "minimum": 0.0,
+        "missing_count": 0,
+        "p95": 1.0,
+        "valid_count": 51717
+      },
+      "rating": {
+        "invalid_count": 0,
+        "invalid_examples": [],
+        "invalid_ratio": 0.0,
+        "maximum": 4.9,
+        "median": 3.7,
+        "minimum": 1.8,
+        "missing_count": 10052,
+        "p95": 4.4,
+        "valid_count": 41665
+      },
+      "votes": {
+        "invalid_count": 0,
+        "invalid_examples": [],
+        "invalid_ratio": 0.0,
+        "maximum": 16832.0,
+        "median": 41.0,
+        "minimum": 0.0,
+        "missing_count": 0,
+        "p95": 1372.0,
+        "valid_count": 51717
+      }
+    },
+    "processing": {
+      "dataframe_estimated_megabytes": 545.457,
+      "library": "polars",
+      "library_version": "1.41.2",
+      "profile_seconds": 7.714275,
+      "read_seconds": 0.832327
+    },
+    "profile_version": "1.0",
+    "rows": 51717,
+    "schema_matches_expected": true,
+    "sensitive_fields_profiled_as_content": [],
+    "source_field_mapping": [
+      {
+        "disposition": "optional",
+        "rationale": "Provenance and strongest duplicate key.",
+        "source": "url",
+        "target": "source_url"
+      },
+      {
+        "disposition": "optional",
+        "rationale": "Display and duplicate evidence.",
+        "source": "address",
+        "target": "address"
+      },
+      {
+        "disposition": "required",
+        "rationale": "Restaurant identity and display.",
+        "source": "name",
+        "target": "name"
+      },
+      {
+        "disposition": "optional",
+        "rationale": "Tri-state amenity.",
+        "source": "online_order",
+        "target": "online_order"
+      },
+      {
+        "disposition": "optional",
+        "rationale": "Tri-state amenity.",
+        "source": "book_table",
+        "target": "book_table"
+      },
+      {
+        "disposition": "optional",
+        "rationale": "Parsed numeric ranking signal.",
+        "source": "rate",
+        "target": "rating"
+      },
+      {
+        "disposition": "required",
+        "rationale": "Rating confidence signal.",
+        "source": "votes",
+        "target": "votes"
+      },
+      {
+        "disposition": "excluded",
+        "rationale": "Unnecessary personal/contact data.",
+        "source": "phone",
+        "target": null
+      },
+      {
+        "disposition": "required",
+        "rationale": "Authoritative hard-filter location.",
+        "source": "location",
+        "target": "location"
+      },
+      {
+        "disposition": "optional",
+        "rationale": "Filtering and soft scoring.",
+        "source": "rest_type",
+        "target": "restaurant_types"
+      },
+      {
+        "disposition": "optional",
+        "rationale": "Bounded explanation evidence.",
+        "source": "dish_liked",
+        "target": "popular_dishes"
+      },
+      {
+        "disposition": "required",
+        "rationale": "Authoritative cuisine filter.",
+        "source": "cuisines",
+        "target": "cuisines"
+      },
+      {
+        "disposition": "optional",
+        "rationale": "Parsed budget constraint; unknown never satisfies a maximum.",
+        "source": "approx_cost(for two people)",
+        "target": "cost_for_two_inr"
+      },
+      {
+        "disposition": "deferred",
+        "rationale": "Large untrusted text excluded by default.",
+        "source": "reviews_list",
+        "target": null
+      },
+      {
+        "disposition": "deferred",
+        "rationale": "Large sparse text excluded by default.",
+        "source": "menu_item",
+        "target": null
+      },
+      {
+        "disposition": "excluded",
+        "rationale": "Listing category is not restaurant type.",
+        "source": "listed_in(type)",
+        "target": null
+      },
+      {
+        "disposition": "optional",
+        "rationale": "Display metadata; never silently substitutes for location.",
+        "source": "listed_in(city)",
+        "target": "listing_area"
+      }
+    ],
+    "source_revision": "5738e9eda2fad49ad51c6e0ed26e761d9b947133",
+    "source_sha256": "4b0c91c37585310d509873dc399fdf739c7d222fcf7a693e4461b23d25a9d43d",
+    "text_sizes": {
+      "menu_item": {
+        "maximum_characters": 24897,
+        "median_characters": 2.0,
+        "non_empty_count": 51717,
+        "p95_characters": 3476.0
+      },
+      "reviews_list": {
+        "maximum_characters": 1284117,
+        "median_characters": 1170.0,
+        "non_empty_count": 51717,
+        "p95_characters": 53947.0
+      }
+    },
+    "unexpected_columns": [],
+    "unique_cuisines": 107,
+    "unique_listing_areas": 30,
+    "unique_locations": 93,
+    "unique_restaurant_names": 8792,
+    "unique_restaurant_types": 25,
+    "warnings": [
+      "The source represents restaurant data available up to 2019-03-15 and is not current.",
+      "The upstream license is restrictive/unclear; do not redistribute or use commercially without permission.",
+      "Duplicate groups are evidence only; Phase 2 must merge conservatively to preserve chain branches."
+    ]
+  },
+  "quality": {
+    "findings": [
+      {
+        "code": "HIGH_DUPLICATE_GROUP_RATIO",
+        "message": "name/location grouped-row ratio is 0.963474",
+        "severity": "warning"
+      }
+    ],
+    "passed": true,
+    "threshold_version": "1.0"
+  }
+}

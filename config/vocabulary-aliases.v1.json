@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "locations": {
+    "koramangala 5th": "Koramangala 5th Block",
+    "mg road": "MG Road"
+  },
+  "cuisines": {
+    "north indian food": "North Indian",
+    "south indian food": "South Indian"
+  },
+  "restaurant_types": {
+    "dine out": "Casual Dining",
+    "quick bite": "Quick Bites"
+  }
+}

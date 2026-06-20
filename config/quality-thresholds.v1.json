@@ -1,0 +1,34 @@
+{
+  "version": "1.0",
+  "minimum_rows": 46545,
+  "maximum_rows": 56889,
+  "required_columns": [
+    "url",
+    "name",
+    "location",
+    "cuisines",
+    "rate",
+    "votes",
+    "approx_cost(for two people)"
+  ],
+  "maximum_missing_ratios": {
+    "name": 0.0,
+    "location": 0.001,
+    "cuisines": 0.001,
+    "approx_cost(for two people)": 0.01
+  },
+  "maximum_invalid_ratios": {
+    "rating": 0.001,
+    "votes": 0.0,
+    "cost": 0.001,
+    "online_order": 0.0,
+    "book_table": 0.0
+  },
+  "warning_duplicate_group_ratio": 0.75,
+  "maximum_unique_growth_ratio": 0.25,
+  "baseline_unique_counts": {
+    "locations": 93,
+    "cuisines": 107,
+    "restaurant_types": 25
+  }
+}

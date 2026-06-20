@@ -1,0 +1,54 @@
+{
+  "evaluation_date": "2026-06-20",
+  "runtime": "CPython 3.12.6",
+  "api_version": "/api/v1",
+  "artifact_version": "341f95c24fd4af22",
+  "scoring_version": "1.0",
+  "llm_available": false,
+  "implemented_routes": [
+    "GET /api/v1/health",
+    "GET /api/v1/ready",
+    "GET /api/v1/catalog/metadata",
+    "GET /api/v1/catalog/locations",
+    "GET /api/v1/catalog/cuisines",
+    "GET /api/v1/catalog/restaurant-types",
+    "POST /api/v1/recommendations"
+  ],
+  "active_artifact_smoke": {
+    "ready_status": 200,
+    "ready": true,
+    "metadata_status": 200,
+    "recommendation_status": 200,
+    "recommendation_count": 3,
+    "recommendation_ms": 19.877,
+    "unknown_status": 400,
+    "unknown_code": "UNKNOWN_LOCATION"
+  },
+  "contract_tests": {
+    "valid_startup": true,
+    "invalid_startup_blocks_recommendations": true,
+    "health_readiness_separated": true,
+    "catalog_endpoints": true,
+    "recommendation_contract": true,
+    "input_bounds": true,
+    "stable_errors": true,
+    "log_privacy": true,
+    "cors": true,
+    "concurrent_stability": true,
+    "openapi_generated": true
+  },
+  "zero_tolerance_metrics": {
+    "hard_constraint_violations": 0,
+    "recommendations_when_unready": 0,
+    "raw_free_text_in_normal_logs": 0,
+    "secret_or_stack_trace_response_leaks": 0,
+    "openapi_runtime_mismatches": 0
+  },
+  "quality_gate": {
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "mypy": "passed",
+    "pytest": "81 passed",
+    "coverage_percent": 91.11
+  }
+}

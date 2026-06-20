@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "candidate_bound": 20,
+  "prior_vote_count": 50,
+  "weights": {
+    "confidence_adjusted_rating": 0.45,
+    "vote_confidence": 0.20,
+    "budget_fit": 0.15,
+    "cuisine_coverage": 0.15,
+    "soft_preference_match": 0.05
+  }
+}

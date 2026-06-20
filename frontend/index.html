@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Restaurant Recommender Manual Test UI</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#results">Skip to results</a>
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Phase 7 manual testing</p>
+        <h1>Restaurant Recommender</h1>
+        <p class="lede">
+          Test exact matches, no-match suggestions, authorized relaxation, deterministic fallback,
+          and historical-data disclosures against the local API.
+        </p>
+      </div>
+      <div class="api-panel" aria-label="API connection">
+        <label for="apiBase">API base URL</label>
+        <div class="inline-control">
+          <input id="apiBase" name="apiBase" type="url" value="http://127.0.0.1:8000" />
+          <button id="reloadCatalog" type="button">Reload catalog</button>
+        </div>
+        <p id="apiStatus" class="status-line" role="status">Catalog not loaded yet.</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card" aria-labelledby="formTitle">
+        <h2 id="formTitle">Search preferences</h2>
+        <form id="recommendationForm" novalidate>
+          <div class="field">
+            <label for="locationSelect">Location</label>
+            <select id="locationSelect" name="locationSelect"></select>
+            <label class="helper-label" for="locationText">
+              Or type a location to test unknown-value suggestions
+            </label>
+            <input id="locationText" name="locationText" type="text" autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label for="cuisineSelect">Cuisines</label>
+            <select id="cuisineSelect" name="cuisineSelect" multiple size="6"></select>
+            <label class="helper-label" for="cuisineText">
+              Or type comma-separated cuisines
+            </label>
+            <input id="cuisineText" name="cuisineText" type="text" autocomplete="off" />
+            <p class="hint">Cuisine options refresh after location changes.</p>
+          </div>
+
+          <div class="grid two">
+            <div class="field">
+              <label for="budget">Maximum approximate cost for two people (INR)</label>
+              <input id="budget" name="budget" type="number" min="0" step="10" value="1200" />
+            </div>
+            <div class="field">
+              <label for="minRating">Minimum rating (optional)</label>
+              <input id="minRating" name="minRating" type="number" min="0" max="5" step="0.1" />
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div class="field">
+              <label for="onlineOrder">Online-order requirement</label>
+              <select id="onlineOrder" name="onlineOrder">
+                <option value="">No preference</option>
+                <option value="true">Must be available</option>
+                <option value="false">Must be unavailable</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bookTable">Table-booking requirement</label>
+              <select id="bookTable" name="bookTable">
+                <option value="">No preference</option>
+                <option value="true">Must be available</option>
+                <option value="false">Must be unavailable</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="typeSelect">Restaurant types (optional)</label>
+            <select id="typeSelect" name="typeSelect" multiple size="4"></select>
+          </div>
+
+          <div class="grid two">
+            <div class="field">
+              <label for="resultCount">Requested result count</label>
+              <input id="resultCount" name="resultCount" type="number" min="1" max="20" value="5" />
+            </div>
+            <div class="field checkbox-field">
+              <input id="allowRelaxation" name="allowRelaxation" type="checkbox" />
+              <label for="allowRelaxation">Allow policy-approved constraint relaxation</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="freeText">Optional soft preferences</label>
+            <textarea
+              id="freeText"
+              name="freeText"
+              rows="3"
+              maxlength="1000"
+              placeholder="Example: quiet Italian place for a date"
+            ></textarea>
+            <p class="hint">
+              Soft preferences may affect explanation or ordering only; they must not change hard
+              eligibility.
+            </p>
+          </div>
+
+          <div id="formErrors" class="error-box" role="alert" hidden></div>
+
+          <div class="actions">
+            <button id="submitButton" type="submit">Find recommendations</button>
+            <button id="resetButton" type="button" class="secondary">Reset sample</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="results" class="card results-card" aria-labelledby="resultsTitle">
+        <div class="section-header">
+          <div>
+            <h2 id="resultsTitle">Results</h2>
+            <p id="resultStatus" class="status-line" role="status" aria-live="polite">
+              Submit a request to see recommendations.
+            </p>
+          </div>
+          <span id="modeBadge" class="mode-badge" hidden></span>
+        </div>
+
+        <div id="warningList" class="warning-list" aria-label="Warnings"></div>
+        <div id="guidance" class="guidance"></div>
+        <div id="requestSummary" class="summary-grid"></div>
+        <div id="relaxationList" class="relaxation-list"></div>
+        <div id="suggestionList" class="suggestion-list"></div>
+        <div id="recommendationList" class="recommendation-list"></div>
+        <div id="metadataPanel" class="metadata-panel"></div>
+      </section>
+    </main>
+
+    <template id="optionTemplate">
+      <option></option>
+    </template>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

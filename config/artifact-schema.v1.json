@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "fields": [
+    {"name": "id", "type": "string", "nullable": false, "role": "stable internal identity"},
+    {"name": "name", "type": "string", "nullable": false, "role": "display"},
+    {"name": "normalized_name", "type": "string", "nullable": false, "role": "matching and identity"},
+    {"name": "address", "type": "string", "nullable": true, "role": "display and deduplication"},
+    {"name": "location", "type": "string", "nullable": false, "role": "display"},
+    {"name": "normalized_location", "type": "string", "nullable": false, "role": "hard filtering"},
+    {"name": "listing_area", "type": "string", "nullable": true, "role": "display only; not a location substitute"},
+    {"name": "cuisines", "type": "list[string]", "nullable": false, "role": "display"},
+    {"name": "normalized_cuisines", "type": "list[string]", "nullable": false, "role": "hard filtering"},
+    {"name": "restaurant_types", "type": "list[string]", "nullable": false, "role": "filtering and scoring"},
+    {"name": "rating", "type": "float64", "nullable": true, "minimum": 0.0, "maximum": 5.0},
+    {"name": "votes", "type": "int64", "nullable": false, "minimum": 0},
+    {"name": "cost_for_two_inr", "type": "int64", "nullable": true, "minimum": 0},
+    {"name": "online_order", "type": "boolean", "nullable": true},
+    {"name": "book_table", "type": "boolean", "nullable": true},
+    {"name": "popular_dishes", "type": "list[string]", "nullable": false},
+    {"name": "source_url", "type": "string", "nullable": true, "role": "provenance"},
+    {"name": "source_row_count", "type": "int64", "nullable": false, "minimum": 1},
+    {"name": "conflict_fields", "type": "list[string]", "nullable": false, "role": "deduplication provenance"}
+  ],
+  "excluded_source_fields": ["phone", "reviews_list", "menu_item"],
+  "stable_id_inputs": ["canonical_source_url", "normalized_name", "normalized_address", "normalized_location"],
+  "notes": [
+    "Unknown values remain null and never satisfy positive hard constraints.",
+    "listed_in(city) is retained as listing_area and never silently replaces location.",
+    "Raw reviews, phone numbers, and menus are excluded from the serving artifact by default."
+  ]
+}

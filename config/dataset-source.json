@@ -1,0 +1,30 @@
+{
+  "dataset_id": "ManikaSaini/zomato-restaurant-recommendation",
+  "revision": "5738e9eda2fad49ad51c6e0ed26e761d9b947133",
+  "filename": "zomato.csv",
+  "download_url": "https://huggingface.co/datasets/ManikaSaini/zomato-restaurant-recommendation/resolve/5738e9eda2fad49ad51c6e0ed26e761d9b947133/zomato.csv?download=true",
+  "size_bytes": 574072999,
+  "sha256": "4b0c91c37585310d509873dc399fdf739c7d222fcf7a693e4461b23d25a9d43d",
+  "upstream_dataset": "himanshupoddar/zomato-bangalore-restaurants",
+  "upstream_version": "1",
+  "data_as_of": "2019-03-15",
+  "expected_columns": [
+    "url",
+    "address",
+    "name",
+    "online_order",
+    "book_table",
+    "rate",
+    "votes",
+    "phone",
+    "location",
+    "rest_type",
+    "dish_liked",
+    "cuisines",
+    "approx_cost(for two people)",
+    "reviews_list",
+    "menu_item",
+    "listed_in(type)",
+    "listed_in(city)"
+  ]
+}

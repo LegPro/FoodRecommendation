@@ -1,0 +1,14 @@
+{
+  "acquired_at_utc": "2026-06-13T18:08:50.5695536Z",
+  "dataset_id": "ManikaSaini/zomato-restaurant-recommendation",
+  "downloaded_filename": "zomato-5738e9e.csv",
+  "hugging_face_file_oid": "4feb30d92e804c5c997b82b1e9577f527e3071d9",
+  "hugging_face_lfs_sha256": "4b0c91c37585310d509873dc399fdf739c7d222fcf7a693e4461b23d25a9d43d",
+  "local_sha256": "4b0c91c37585310d509873dc399fdf739c7d222fcf7a693e4461b23d25a9d43d",
+  "revision": "5738e9eda2fad49ad51c6e0ed26e761d9b947133",
+  "size_bytes": 574072999,
+  "upstream_dataset": "himanshupoddar/zomato-bangalore-restaurants",
+  "upstream_version": 1,
+  "data_as_of": "2019-03-15",
+  "verified": true
+}
