@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 import streamlit as st
 from pydantic import ValidationError
+from streamlit.errors import StreamlitSecretNotFoundError
 
 from restaurant_recommender.application.fallback import (
     FallbackOutcome,
@@ -38,6 +40,8 @@ STREAMLIT_SECRET_KEYS = (
     "ALLOW_AUTOMATIC_RELAXATION",
     "LOG_LEVEL",
 )
+DEFAULT_ACTIVE_ARTIFACT_POINTER = Path("data/processed/active.json")
+DEMO_ACTIVE_ARTIFACT_POINTER = Path("data/streamlit-demo/active.json")
 
 
 @dataclass(frozen=True)
@@ -52,9 +56,12 @@ class Runtime:
 
 def _secret_value(key: str) -> str | None:
     """Read a flat or nested Streamlit secret without raising on missing keys."""
-    if key in st.secrets:
-        return str(st.secrets[key])
-    settings_section = st.secrets.get("settings", {})
+    try:
+        if key in st.secrets:
+            return str(st.secrets[key])
+        settings_section = st.secrets.get("settings", {})
+    except StreamlitSecretNotFoundError:
+        return None
     if isinstance(settings_section, dict) and key in settings_section:
         return str(settings_section[key])
     return None
@@ -68,13 +75,26 @@ def apply_streamlit_secrets() -> None:
             os.environ[key] = value
 
 
+def resolve_active_artifact_pointer(settings: Settings) -> Path:
+    """Use the configured artifact, falling back to the public demo catalog for deployment."""
+    if settings.active_artifact_pointer.exists():
+        return settings.active_artifact_pointer
+    if (
+        settings.active_artifact_pointer == DEFAULT_ACTIVE_ARTIFACT_POINTER
+        and DEMO_ACTIVE_ARTIFACT_POINTER.exists()
+    ):
+        return DEMO_ACTIVE_ARTIFACT_POINTER
+    return settings.active_artifact_pointer
+
+
 @st.cache_resource(show_spinner="Loading catalog and scoring configuration...")
 def load_runtime() -> Runtime:
     """Load and cache validated catalog dependencies."""
     apply_streamlit_secrets()
     settings = load_settings()
+    active_artifact_pointer = resolve_active_artifact_pointer(settings)
     catalog = ParquetRestaurantCatalog.from_active_pointer(
-        settings.active_artifact_pointer,
+        active_artifact_pointer,
         settings.vocabulary_aliases_path,
     )
     scoring = load_scoring_config(settings.scoring_config_path)

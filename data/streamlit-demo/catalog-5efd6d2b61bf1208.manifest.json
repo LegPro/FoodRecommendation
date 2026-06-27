@@ -1,0 +1,179 @@
+{
+  "artifact_file": "catalog-5efd6d2b61bf1208.parquet",
+  "artifact_schema_version": "1.0",
+  "artifact_sha256": "5efd6d2b61bf1208b0901cd87edccd3e096533b3edc5d67b4e02af40d7f747a2",
+  "artifact_size_bytes": 7728,
+  "artifact_version": "5efd6d2b61bf1208",
+  "build_duration_seconds": 1.9000911000184715,
+  "built_at_utc": "2026-06-27T12:55:47.104067Z",
+  "deduplication_report_file": "catalog-5efd6d2b61bf1208.deduplication.json",
+  "deduplication_version": "1.0",
+  "duplicate_groups": 1,
+  "manifest_version": "1.0",
+  "missing_value_metrics": {
+    "address": {
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "unique_count": 3
+    },
+    "approx_cost(for two people)": {
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "unique_count": 3
+    },
+    "book_table": {
+      "missing_count": 1,
+      "missing_ratio": 0.25,
+      "unique_count": 3
+    },
+    "cuisines": {
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "unique_count": 3
+    },
+    "dish_liked": {
+      "missing_count": 2,
+      "missing_ratio": 0.5,
+      "unique_count": 2
+    },
+    "listed_in(city)": {
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "unique_count": 2
+    },
+    "listed_in(type)": {
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "unique_count": 3
+    },
+    "location": {
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "unique_count": 2
+    },
+    "menu_item": {
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "unique_count": 2
+    },
+    "name": {
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "unique_count": 2
+    },
+    "online_order": {
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "unique_count": 3
+    },
+    "phone": {
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "unique_count": 3
+    },
+    "rate": {
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "unique_count": 4
+    },
+    "rest_type": {
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "unique_count": 3
+    },
+    "reviews_list": {
+      "missing_count": 1,
+      "missing_ratio": 0.25,
+      "unique_count": 4
+    },
+    "url": {
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "unique_count": 4
+    },
+    "votes": {
+      "missing_count": 0,
+      "missing_ratio": 0.0,
+      "unique_count": 3
+    }
+  },
+  "normalization_version": "1.0",
+  "parsing_metrics": {
+    "book_table": {
+      "invalid_count": 0,
+      "invalid_examples": [],
+      "invalid_ratio": 0.0,
+      "maximum": 1.0,
+      "median": 0.0,
+      "minimum": 0.0,
+      "missing_count": 1,
+      "p95": 1.0,
+      "valid_count": 3
+    },
+    "cost": {
+      "invalid_count": 1,
+      "invalid_examples": [
+        "800-1000"
+      ],
+      "invalid_ratio": 0.25,
+      "maximum": 1200.0,
+      "median": 1200.0,
+      "minimum": 300.0,
+      "missing_count": 0,
+      "p95": 1200.0,
+      "valid_count": 3
+    },
+    "online_order": {
+      "invalid_count": 1,
+      "invalid_examples": [
+        "Maybe"
+      ],
+      "invalid_ratio": 0.25,
+      "maximum": 1.0,
+      "median": 1.0,
+      "minimum": 0.0,
+      "missing_count": 0,
+      "p95": 1.0,
+      "valid_count": 3
+    },
+    "rating": {
+      "invalid_count": 1,
+      "invalid_examples": [
+        "broken"
+      ],
+      "invalid_ratio": 0.25,
+      "maximum": 4.1,
+      "median": 4.1,
+      "minimum": 4.1,
+      "missing_count": 1,
+      "p95": 4.1,
+      "valid_count": 2
+    },
+    "votes": {
+      "invalid_count": 1,
+      "invalid_examples": [
+        "not-votes"
+      ],
+      "invalid_ratio": 0.25,
+      "maximum": 100.0,
+      "median": 100.0,
+      "minimum": 0.0,
+      "missing_count": 0,
+      "p95": 100.0,
+      "valid_count": 3
+    }
+  },
+  "quality_report_file": "catalog-5efd6d2b61bf1208.quality.json",
+  "raw_rows": 4,
+  "rejected_rows": 1,
+  "rejection_report_file": "catalog-5efd6d2b61bf1208.rejections.json",
+  "served_restaurants": 2,
+  "source_dataset_id": "synthetic/zomato-demo",
+  "source_quality_findings": [],
+  "source_quality_passed": true,
+  "source_revision": "dddddddddddddddddddddddddddddddddddddddd",
+  "source_sha256": "18fb009061e2dfa1a0150c01e04034c2fc460134e6305737649ba70fe63a5577",
+  "source_size_bytes": 881,
+  "stable_id_version": "1.0",
+  "staged_rows": 3
+}

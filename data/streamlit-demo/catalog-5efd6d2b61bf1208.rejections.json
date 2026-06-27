@@ -1,0 +1,11 @@
+{
+  "reasons": {
+    "invalid_scalar": 1
+  },
+  "sampled_row_numbers": {
+    "invalid_scalar": [
+      5
+    ]
+  },
+  "total_rejected": 1
+}

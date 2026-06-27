@@ -1,0 +1,20 @@
+{
+  "conflict_counts": {},
+  "duplicate_groups": 1,
+  "group_size_histogram": {
+    "1": 1,
+    "2-5": 1
+  },
+  "identity_groups": 2,
+  "largest_groups": [
+    {
+      "conflict_fields": [],
+      "location": "Indiranagar",
+      "name": "Alpha",
+      "restaurant_id": "rst_90947816870c4a2e8ef1a9bc",
+      "source_row_count": 2
+    }
+  ],
+  "maximum_group_size": 2,
+  "rows_in_duplicate_groups": 2
+}

@@ -1,0 +1,17 @@
+{
+  "invalid_counts": {},
+  "missing_counts": {
+    "address": 0,
+    "book_table": 0,
+    "cost_for_two_inr": 0,
+    "listing_area": 0,
+    "online_order": 0,
+    "rating": 1
+  },
+  "passed": true,
+  "served_rows": 2,
+  "unique_ids": 2,
+  "warnings": [
+    "rating is unknown for 1 served restaurants"
+  ]
+}

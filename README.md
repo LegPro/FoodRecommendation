@@ -116,6 +116,7 @@ Open `http://localhost:3000` or `http://127.0.0.1:3000`. The UI supports exact s
 ## Streamlit Deployment
 
 Streamlit deployment uses [streamlit_app.py](./streamlit_app.py) as the app entrypoint and [requirements.txt](./requirements.txt) for Streamlit Cloud dependency installation.
+The repository includes a tiny synthetic demo catalog under `data/streamlit-demo/` so public Streamlit deployments can boot without publishing the raw or generated real dataset. Private deployments can override `ACTIVE_ARTIFACT_POINTER` to `data/processed/active.json` when the processed artifact is available.
 
 Local run after installing Streamlit dependencies:
 

@@ -29,6 +29,7 @@ dist/
 # Generated and raw data
 data/raw/*
 data/processed/*
+data/demo/
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 

@@ -46,6 +46,7 @@ Streamlit is declared in `pyproject.toml`, and `requirements.txt` is provided fo
 
 ```text
 -r requirements.lock
+-e .
 streamlit>=1.40,<2
 ```
 
@@ -79,7 +80,16 @@ The existing FastAPI app can remain for local API/manual tests. The Streamlit de
 
 ## 4. Artifact Strategy
 
-The app requires the active processed catalog files:
+The app requires an active catalog pointer and artifact pair. Public deployments use the
+committed synthetic demo catalog by default:
+
+```text
+data/streamlit-demo/active.json
+data/streamlit-demo/catalog-<version>.parquet
+data/streamlit-demo/catalog-<version>.manifest.json
+```
+
+Private deployments can override `ACTIVE_ARTIFACT_POINTER` to use the generated real catalog:
 
 ```text
 data/processed/active.json
@@ -119,7 +129,7 @@ Required deterministic settings:
 ```toml
 APP_ENV = "production"
 LLM_MODE = "disabled"
-ACTIVE_ARTIFACT_POINTER = "data/processed/active.json"
+ACTIVE_ARTIFACT_POINTER = "data/streamlit-demo/active.json"
 SCORING_CONFIG_PATH = "config/scoring.v1.json"
 VOCABULARY_ALIASES_PATH = "config/vocabulary-aliases.v1.json"
 FALLBACK_POLICY_PATH = "config/fallback-policy.v1.json"
@@ -177,7 +187,9 @@ Validate:
    - repository;
    - branch;
    - main file path: `streamlit_app.py`.
-4. Add secrets in Streamlit dashboard.
+4. Add secrets in Streamlit dashboard. Use `data/streamlit-demo/active.json` for the public
+   demo catalog, or `data/processed/active.json` only when the private processed artifact is
+   available.
 5. Deploy.
 
 ### Step 4: Post-Deploy Smoke Test
