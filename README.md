@@ -116,7 +116,7 @@ Open `http://localhost:3000` or `http://127.0.0.1:3000`. The UI supports exact s
 ## Streamlit Deployment
 
 Streamlit deployment uses [streamlit_app.py](./streamlit_app.py) as the app entrypoint and [requirements.txt](./requirements.txt) for Streamlit Cloud dependency installation.
-The repository includes a tiny synthetic demo catalog under `data/streamlit-demo/` so public Streamlit deployments can boot without publishing the raw or generated real dataset. Private deployments can override `ACTIVE_ARTIFACT_POINTER` to `data/processed/active.json` when the processed artifact is available.
+Public Streamlit deployments default to `STREAMLIT_CATALOG_MODE=huggingface`, which downloads the pinned Hugging Face CSV into runtime storage and builds the full validated catalog without committing the raw CSV or generated full artifact. Set `STREAMLIT_CATALOG_MODE=demo` to use the tiny committed synthetic catalog under `data/streamlit-demo/`. Private deployments can override `ACTIVE_ARTIFACT_POINTER` to `data/processed/active.json` when the processed artifact is available.
 
 Local run after installing Streamlit dependencies:
 

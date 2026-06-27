@@ -16,6 +16,8 @@ def test_streamlit_entrypoint_uses_application_services_directly() -> None:
     assert "ParquetRestaurantCatalog.from_active_pointer" in app
     assert "assist_recommendations" in app
     assert "StreamlitSecretNotFoundError" in app
+    assert "STREAMLIT_CATALOG_MODE" in app
+    assert "ensure_huggingface_catalog" in app
     assert "@st.cache_resource" in app
     assert "unsafe_allow_html=True" not in app
 
@@ -31,6 +33,7 @@ def test_streamlit_requirements_and_secrets_templates_exist() -> None:
     assert "streamlit>=1.40,<2" in requirements
     assert runtime.strip() == "python-3.12"
     assert "GROQ_API_KEY" in secrets
+    assert 'STREAMLIT_CATALOG_MODE = "huggingface"' in secrets
     assert 'ACTIVE_ARTIFACT_POINTER = "data/streamlit-demo/active.json"' in secrets
     assert "gatherUsageStats = false" in config
 

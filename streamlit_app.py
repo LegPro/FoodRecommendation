@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 from pathlib import Path
+from tempfile import gettempdir
 from typing import Any
 
 import streamlit as st
@@ -22,6 +23,9 @@ from restaurant_recommender.domain.models import RecommendationRequest
 from restaurant_recommender.domain.scoring import ScoringConfig, load_scoring_config
 from restaurant_recommender.infrastructure.catalog import ParquetRestaurantCatalog
 from restaurant_recommender.infrastructure.llm import build_llm_client
+from restaurant_recommender.ingestion.artifact import load_active, validate_artifact
+from restaurant_recommender.ingestion.build_artifact import build_catalog
+from restaurant_recommender.ingestion.source import acquire_source, load_source
 from restaurant_recommender.settings import Settings, load_settings
 
 STREAMLIT_SECRET_KEYS = (
@@ -39,9 +43,13 @@ STREAMLIT_SECRET_KEYS = (
     "MAX_RESULT_COUNT",
     "ALLOW_AUTOMATIC_RELAXATION",
     "LOG_LEVEL",
+    "STREAMLIT_CATALOG_MODE",
+    "STREAMLIT_RUNTIME_DATA_DIR",
 )
 DEFAULT_ACTIVE_ARTIFACT_POINTER = Path("data/processed/active.json")
 DEMO_ACTIVE_ARTIFACT_POINTER = Path("data/streamlit-demo/active.json")
+HUGGINGFACE_CATALOG_MODES = {"huggingface", "hf", "full"}
+DEMO_CATALOG_MODES = {"demo", "sample"}
 
 
 @dataclass(frozen=True)
@@ -52,6 +60,7 @@ class Runtime:
     catalog: ParquetRestaurantCatalog
     scoring: ScoringConfig
     fallback_policy: FallbackPolicy
+    catalog_mode: str
 
 
 def _secret_value(key: str) -> str | None:
@@ -75,16 +84,75 @@ def apply_streamlit_secrets() -> None:
             os.environ[key] = value
 
 
-def resolve_active_artifact_pointer(settings: Settings) -> Path:
-    """Use the configured artifact, falling back to the public demo catalog for deployment."""
+def artifact_pointer_is_valid(active_pointer: Path) -> bool:
+    """Return whether a pointer references a readable, checksum-valid artifact."""
+    try:
+        active = load_active(active_pointer)
+        return validate_artifact(active_pointer.parent / active.manifest_file).valid
+    except (OSError, ValueError, ValidationError):
+        return False
+
+
+def runtime_data_dir() -> Path:
+    """Return the writable runtime directory used for public Streamlit catalog builds."""
+    configured = os.environ.get("STREAMLIT_RUNTIME_DATA_DIR")
+    if configured:
+        return Path(configured).expanduser()
+    return Path(gettempdir()) / "foodrecommendation"
+
+
+def ensure_huggingface_catalog(settings: Settings) -> Path:
+    """Download and build the pinned Hugging Face catalog in writable runtime storage."""
+    root = runtime_data_dir()
+    raw_dir = root / "raw"
+    processed_dir = root / "processed"
+    active_pointer = processed_dir / "active.json"
+    if active_pointer.exists() and artifact_pointer_is_valid(active_pointer):
+        return active_pointer
+
+    source = load_source(settings.dataset_source_config_path)
+    raw_path = raw_dir / source.filename
+    acquire_source(source, raw_path)
+    build_catalog(
+        source_config_path=settings.dataset_source_config_path,
+        source_path=raw_path,
+        quality_thresholds_path=settings.quality_thresholds_path,
+        artifact_schema_path=settings.artifact_schema_path,
+        processed_dir=processed_dir,
+        active_pointer=active_pointer,
+    )
+    if not artifact_pointer_is_valid(active_pointer):
+        raise ValueError("runtime Hugging Face catalog build did not produce a valid artifact")
+    return active_pointer
+
+
+def resolve_active_artifact_pointer(settings: Settings) -> tuple[Path, str]:
+    """Use a full artifact when available, otherwise build it or fall back to demo mode."""
+    requested_mode = os.environ.get("STREAMLIT_CATALOG_MODE", "auto").strip().casefold()
+    if requested_mode in DEMO_CATALOG_MODES:
+        return DEMO_ACTIVE_ARTIFACT_POINTER, "demo"
+
+    if requested_mode in HUGGINGFACE_CATALOG_MODES:
+        return ensure_huggingface_catalog(settings), "huggingface"
+
+    if requested_mode not in {"", "auto"}:
+        raise ValueError("STREAMLIT_CATALOG_MODE must be one of: auto, demo, huggingface, hf, full")
+
     if settings.active_artifact_pointer.exists():
-        return settings.active_artifact_pointer
+        return settings.active_artifact_pointer, "configured"
+
+    if (
+        requested_mode in {"", "auto"}
+        and settings.active_artifact_pointer == DEFAULT_ACTIVE_ARTIFACT_POINTER
+    ):
+        return ensure_huggingface_catalog(settings), "huggingface"
+
     if (
         settings.active_artifact_pointer == DEFAULT_ACTIVE_ARTIFACT_POINTER
         and DEMO_ACTIVE_ARTIFACT_POINTER.exists()
     ):
-        return DEMO_ACTIVE_ARTIFACT_POINTER
-    return settings.active_artifact_pointer
+        return DEMO_ACTIVE_ARTIFACT_POINTER, "demo"
+    return settings.active_artifact_pointer, "configured"
 
 
 @st.cache_resource(show_spinner="Loading catalog and scoring configuration...")
@@ -92,7 +160,7 @@ def load_runtime() -> Runtime:
     """Load and cache validated catalog dependencies."""
     apply_streamlit_secrets()
     settings = load_settings()
-    active_artifact_pointer = resolve_active_artifact_pointer(settings)
+    active_artifact_pointer, catalog_mode = resolve_active_artifact_pointer(settings)
     catalog = ParquetRestaurantCatalog.from_active_pointer(
         active_artifact_pointer,
         settings.vocabulary_aliases_path,
@@ -104,6 +172,7 @@ def load_runtime() -> Runtime:
         catalog=catalog,
         scoring=scoring,
         fallback_policy=fallback_policy,
+        catalog_mode=catalog_mode,
     )
 
 
@@ -129,6 +198,7 @@ def show_catalog_status(runtime: Runtime) -> None:
         st.caption(f"Artifact: `{metadata.artifact_version}`")
         st.caption(f"Schema: `{metadata.artifact_schema_version}`")
         st.caption(f"Restaurants: {metadata.served_restaurants:,}")
+        st.caption(f"Catalog mode: `{runtime.catalog_mode}`")
         st.caption(f"LLM mode: `{runtime.settings.llm_mode.value}`")
         st.caption("Facts come from a static historical dataset.")
 

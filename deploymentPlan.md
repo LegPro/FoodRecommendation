@@ -80,13 +80,22 @@ The existing FastAPI app can remain for local API/manual tests. The Streamlit de
 
 ## 4. Artifact Strategy
 
-The app requires an active catalog pointer and artifact pair. Public deployments use the
-committed synthetic demo catalog by default:
+The app requires an active catalog pointer and artifact pair. Public deployments default to
+runtime Hugging Face mode:
 
-```text
-data/streamlit-demo/active.json
-data/streamlit-demo/catalog-<version>.parquet
-data/streamlit-demo/catalog-<version>.manifest.json
+```toml
+STREAMLIT_CATALOG_MODE = "huggingface"
+STREAMLIT_RUNTIME_DATA_DIR = "/tmp/foodrecommendation"
+```
+
+In this mode, Streamlit downloads the pinned Hugging Face CSV into runtime storage and builds
+the validated Parquet catalog there. The raw CSV and generated full artifact are not committed
+to GitHub.
+
+The committed synthetic demo catalog remains available for quick or low-resource deployments:
+
+```toml
+STREAMLIT_CATALOG_MODE = "demo"
 ```
 
 Private deployments can override `ACTIVE_ARTIFACT_POINTER` to use the generated real catalog:
@@ -129,6 +138,8 @@ Required deterministic settings:
 ```toml
 APP_ENV = "production"
 LLM_MODE = "disabled"
+STREAMLIT_CATALOG_MODE = "huggingface"
+STREAMLIT_RUNTIME_DATA_DIR = "/tmp/foodrecommendation"
 ACTIVE_ARTIFACT_POINTER = "data/streamlit-demo/active.json"
 SCORING_CONFIG_PATH = "config/scoring.v1.json"
 VOCABULARY_ALIASES_PATH = "config/vocabulary-aliases.v1.json"
@@ -187,9 +198,10 @@ Validate:
    - repository;
    - branch;
    - main file path: `streamlit_app.py`.
-4. Add secrets in Streamlit dashboard. Use `data/streamlit-demo/active.json` for the public
-   demo catalog, or `data/processed/active.json` only when the private processed artifact is
-   available.
+4. Add secrets in Streamlit dashboard. Use `STREAMLIT_CATALOG_MODE=huggingface` for the full
+   pinned public dataset, `STREAMLIT_CATALOG_MODE=demo` for the synthetic sample, or
+   `ACTIVE_ARTIFACT_POINTER=data/processed/active.json` only when the private processed artifact
+   is available.
 5. Deploy.
 
 ### Step 4: Post-Deploy Smoke Test
